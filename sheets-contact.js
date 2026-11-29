@@ -59,6 +59,7 @@
         if (!requestId) requestId = crypto.randomUUID();
         const payload = new FormData(form);
         payload.set('requestId', requestId);
+        payload.set('transport', 'iframe');
         payload.set('origin', location.origin);
         payload.set('language', document.documentElement.lang === 'ar' ? 'ar' : 'en');
         const transport = document.createElement('form');
