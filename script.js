@@ -560,3 +560,21 @@ systemTheme.addEventListener('change', event => {
         else next.click();
     }, 6500);
 })();
+
+// Rotate career highlights while visible and unattended.
+(() => {
+    const track = document.getElementById('experience-track');
+    const carousel = track.closest('.carousel');
+    const section = document.getElementById('experience');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+    let pausedUntil = 0;
+    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }, { threshold: .35 }).observe(track);
+    ['pointerdown', 'wheel', 'keydown'].forEach(type => section.addEventListener(type, () => { pausedUntil = Date.now() + 15000; }, { passive: true }));
+    setInterval(() => {
+        if (!visible || motion.matches || document.hidden || Date.now() < pausedUntil || carousel.matches(':hover') || section.contains(document.activeElement) || document.querySelector('dialog[open]')) return;
+        const next = document.getElementById('experience-next');
+        if (next.disabled) track.scrollTo({ left: 0, behavior: 'smooth' });
+        else next.click();
+    }, 7500);
+})();
