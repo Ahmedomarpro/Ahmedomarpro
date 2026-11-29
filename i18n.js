@@ -20,6 +20,7 @@ const translations = {
   "FinTech & POS": "التقنيات المالية ونقاط البيع",
   "SDK Integration": "تكامل SDK",
   "Team Leadership": "قيادة الفرق",
+  "AI Engineer": "مهندس ذكاء اصطناعي",
   "View My Projects": "استعرض مشروعاتي",
   "Contact Me": "تواصل معي",
   "Years Experience": "سنوات من الخبرة",
