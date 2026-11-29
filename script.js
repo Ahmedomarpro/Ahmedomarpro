@@ -525,3 +525,20 @@ systemTheme.addEventListener('change', event => {
         link.removeAttribute('href');
     });
 })();
+
+// Automatically reveal the full technology stack without interrupting interaction.
+(() => {
+    const track = document.getElementById('skills-track');
+    const carousel = track.closest('.carousel');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+    let pausedUntil = 0;
+    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }, { threshold: .5 }).observe(track);
+    ['pointerdown', 'wheel', 'keydown'].forEach(type => carousel.addEventListener(type, () => { pausedUntil = Date.now() + 12000; }, { passive: true }));
+    setInterval(() => {
+        if (!visible || motion.matches || document.hidden || Date.now() < pausedUntil || carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
+        const next = document.getElementById('skills-next');
+        if (next.disabled) track.scrollTo({ left: 0, behavior: 'smooth' });
+        else next.click();
+    }, 4500);
+})();
