@@ -395,3 +395,133 @@ systemTheme.addEventListener('change', event => {
     try { saved = localStorage.getItem('portfolio-theme'); } catch { /* Use system preference. */ }
     if (saved !== 'light' && saved !== 'dark') setPortfolioTheme(event.matches ? 'dark' : 'light');
 });
+
+// Keep the portrait still; animate only two small, feathered eye overlays.
+(() => {
+    const portrait = document.querySelector('.hero-composite');
+    if (!portrait) return;
+    const host = portrait.parentElement;
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    const points = [{ x: 1422, y: 217, angle: -5 }, { x: 1492, y: 219, angle: 5 }];
+    const eyes = points.map(point => {
+        const eye = document.createElement('span');
+        eye.className = 'portrait-eye';
+        eye.setAttribute('aria-hidden', 'true');
+        const iris = document.createElement('span');
+        iris.className = 'portrait-iris';
+        eye.append(iris);
+        host.append(eye);
+        return { ...point, eye, iris };
+    });
+    let geometry = null;
+    let frame = null;
+    let pointer = null;
+    let idleTimer = null;
+    const enabled = () => finePointer.matches && !motionPreference.matches;
+    function reset() {
+        clearTimeout(idleTimer);
+        idleTimer = null;
+        pointer = null;
+        if (frame !== null) cancelAnimationFrame(frame);
+        frame = null;
+        eyes.forEach(({ eye, iris }) => {
+            eye.classList.remove('is-tracking');
+            iris.style.transform = 'translate(0px, 0px)';
+        });
+    }
+    function measure() {
+        if (!portrait.naturalWidth) return;
+        const box = portrait.getBoundingClientRect();
+        const container = host.getBoundingClientRect();
+        const style = getComputedStyle(portrait);
+        const scale = style.objectFit === 'contain'
+            ? Math.min(box.width / portrait.naturalWidth, box.height / portrait.naturalHeight)
+            : Math.max(box.width / portrait.naturalWidth, box.height / portrait.naturalHeight);
+        const position = style.objectPosition.split(' ');
+        const fraction = value => value?.endsWith('%') ? parseFloat(value) / 100 : 0.5;
+        const left = box.left + (box.width - portrait.naturalWidth * scale) * fraction(position[0]);
+        const top = box.top + (box.height - portrait.naturalHeight * scale) * fraction(position[1]);
+        geometry = { left, top, scale, box };
+        eyes.forEach(({ x, y, angle, eye, iris }) => {
+            const cx = left + x * scale;
+            const cy = top + y * scale;
+            eye.style.left = `${cx - container.left}px`;
+            eye.style.top = `${cy - container.top}px`;
+            eye.style.width = `${31 * scale}px`;
+            eye.style.height = `${12 * scale}px`;
+            eye.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+            iris.style.width = `${11 * scale}px`;
+            iris.style.height = `${11 * scale}px`;
+            eye.hidden = cx < box.left || cx > box.right || cy < box.top || cy > box.bottom;
+        });
+    }
+    function draw() {
+        frame = null;
+        if (!pointer || !geometry || !enabled()) return;
+        const { left, top, scale, box } = geometry;
+        if (box.bottom < 0 || box.top > innerHeight) return reset();
+        eyes.forEach(({ x, y, eye, iris }) => {
+            const dx = pointer.x - (left + x * scale);
+            const dy = pointer.y - (top + y * scale);
+            const distance = Math.hypot(dx, dy);
+            const strength = Math.min(distance / 260, 1);
+            const angle = Math.atan2(dy, dx);
+            iris.style.transform = `translate(${Math.cos(angle) * strength * 3.2 * scale}px, ${Math.sin(angle) * strength * 1.4 * scale}px)`;
+            eye.classList.add('is-tracking');
+        });
+    }
+    window.addEventListener('pointermove', event => {
+        if (!enabled() || event.pointerType === 'touch') return;
+        pointer = { x: event.clientX, y: event.clientY };
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(reset, 350);
+        if (frame === null) frame = requestAnimationFrame(draw);
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', reset);
+    window.addEventListener('blur', reset);
+    window.addEventListener('scroll', () => { reset(); measure(); }, { passive: true });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });
+    motionPreference.addEventListener('change', reset);
+    finePointer.addEventListener('change', reset);
+    new ResizeObserver(() => { reset(); measure(); }).observe(portrait);
+    portrait.addEventListener('load', measure);
+    measure();
+})();
+
+// Prepare a visitor-controlled email draft; never claim delivery from a static page.
+(() => {
+    const form = document.getElementById('contact-form');
+    const draft = document.getElementById('contact-draft');
+    const link = document.getElementById('contact-email-link');
+    if (!form) return;
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (window.PORTFOLIO_CONTACT_ENDPOINT) return;
+        const name = form.elements.name;
+        const job = form.elements.jobTitle;
+        name.setCustomValidity(name.value.trim() ? '' : (document.documentElement.lang === 'ar' ? 'يرجى إدخال الاسم.' : 'Please enter your name.'));
+        job.setCustomValidity(job.value.trim() ? '' : (document.documentElement.lang === 'ar' ? 'يرجى إدخال المسمى الوظيفي.' : 'Please enter your job title.'));
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        const subject = `${data.get('purpose')}: ${data.get('type')}`;
+        const body = [
+            `Name: ${data.get('name').trim()}`,
+            `Type: ${data.get('type')}`,
+            `Job Title: ${data.get('jobTitle').trim()}`,
+            `Request: ${data.get('purpose')}`,
+            '', data.get('message').trim()
+        ].join('\n');
+        link.href = `mailto:ahmedomarpro@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        draft.hidden = false;
+    });
+    form.addEventListener('input', event => {
+        event.target.setCustomValidity?.('');
+        draft.hidden = true;
+        link.removeAttribute('href');
+    });
+    form.addEventListener('change', () => {
+        draft.hidden = true;
+        link.removeAttribute('href');
+    });
+})();
