@@ -2299,3 +2299,15 @@ html[dir="rtl"] .hero-stats strong{direction:ltr;unicode-bidi:isolate;display:bl
   #skills-track:hover .skill-card img, #skills-track:focus-within .skill-card img { animation-play-state: paused; }
   @keyframes technology-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 }
+
+/* Project art stays lively while descriptions remain stable and readable. */
+@media (prefers-reduced-motion: no-preference) {
+  .project-cover-art { animation: project-art-drift 7s ease-in-out infinite; transform-origin: center; }
+  .project-card:nth-child(even) .project-cover-art { animation-delay: -3.5s; }
+  .project-cover-logo { animation: project-logo-float 4.5s ease-in-out infinite; }
+  .project-card:nth-child(even) .project-cover-logo { animation-delay: -2s; }
+  .project-card:hover .project-cover-art, .project-card:focus-within .project-cover-art,
+  .project-card:hover .project-cover-logo, .project-card:focus-within .project-cover-logo { animation-play-state: paused; }
+  @keyframes project-art-drift { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+  @keyframes project-logo-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+}
