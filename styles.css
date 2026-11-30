@@ -2320,3 +2320,54 @@ html[dir="rtl"] .hero-stats strong{direction:ltr;unicode-bidi:isolate;display:bl
   #experience .timeline-card:hover::after, #experience .timeline-card:focus-within::after { animation-play-state: paused; }
   @keyframes career-highlight { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
 }
+
+.footer .social-links { justify-content: center; margin: 0 0 16px; }
+
+/* Ambient light lives behind the copy and never moves the portrait. */
+.hero-aurora { position: absolute; inset: 0 45% 0 0; overflow: hidden; pointer-events: none; opacity: .65; }
+.hero-aurora i { position: absolute; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(71,128,255,.22), transparent 68%); left: -160px; top: -120px; }
+.hero-aurora i:nth-child(2) { left: 40%; top: 45%; background: radial-gradient(circle, rgba(54,195,215,.14), transparent 68%); }
+.hero-aurora i:nth-child(3) { left: 35%; top: -25%; background: radial-gradient(circle, rgba(129,105,244,.13), transparent 68%); }
+[data-theme="dark"] .hero-aurora { opacity: .75; mix-blend-mode: screen; }
+.hero-inner { z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+ .hero-aurora i { animation: aurora-drift 15s ease-in-out infinite alternate; }
+ .hero-aurora i:nth-child(2) { animation-delay: -7s; animation-duration: 19s; }
+ .hero-aurora i:nth-child(3) { animation-delay: -11s; animation-duration: 23s; }
+ .hero-text > :not(.hero-avatar) { animation: hero-arrive .85s cubic-bezier(.2,.7,.2,1) both; }
+ .hero-text > :nth-child(3) { animation-delay: .1s; }
+ .hero-text > :nth-child(4) { animation-delay: .18s; }
+ .hero-text > :nth-child(5), .hero-text > :nth-child(6) { animation-delay: .25s; }
+ .hero-text > :nth-child(n+7) { animation-delay: .34s; }
+ .hero-buttons .btn-primary { position: relative; overflow: hidden; isolation: isolate; }
+ .hero-buttons .btn-primary::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.23) 48%, transparent 70%); transform: translateX(-130%); animation: button-gleam 8s ease-in-out 2s infinite; }
+ .motion-reveal { animation: section-arrive .75s cubic-bezier(.2,.7,.2,1) both; }
+ @keyframes aurora-drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(90px,65px,0) scale(1.18); } }
+ @keyframes hero-arrive { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+ @keyframes section-arrive { from { opacity: .35; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+ @keyframes button-gleam { 0%, 75% { transform: translateX(-130%); } 95%, 100% { transform: translateX(130%); } }
+}
+@media (max-width: 640px) { .hero-aurora { inset-inline-end: 0; opacity: .4; } .hero-aurora i { width: 240px; height: 240px; } }
+
+.ai-ideas{grid-column:1/-1;width:100%;border-top:1px solid var(--border-color,#dbe5f5);padding-top:20px;margin-top:8px}.ai-ideas-label{font-weight:700;font-size:13px;color:var(--primary-color,#2563eb);margin-bottom:14px}.ai-ideas ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}.ai-ideas li{display:flex;flex-direction:column;gap:9px;padding:18px;border:1px solid var(--border-color,#dbe5f5);border-radius:14px;background:var(--bg-primary,#fff)}.ai-ideas strong{font-size:14px;color:var(--heading-color)}.ai-ideas span{font-size:13px;line-height:1.7;color:var(--text-secondary,#58647d)}@media(max-width:700px){.ai-ideas ul{grid-template-columns:1fr}}
+
+/* Linked company milestones: the current role has a soft blue pulse. */
+#experience .timeline-marker { flex-shrink: 0; }
+#experience .timeline-date { text-align: center; }
+@media (prefers-reduced-motion: no-preference) {
+ #experience .timeline-marker::before { background: linear-gradient(90deg,var(--line-color) 0%,var(--primary-color) 50%,var(--line-color) 100%); background-size: 200% 100%; animation: timeline-flow 7s linear infinite; }
+ #experience .timeline-item:first-child .timeline-marker::after { animation: milestone-pulse 3s ease-in-out infinite; }
+ #experience .timeline:hover .timeline-marker::before, #experience .timeline:hover .timeline-marker::after { animation-play-state: paused; }
+ @keyframes timeline-flow { from { background-position: 200% 0; } to { background-position: 0 0; } }
+ @keyframes milestone-pulse { 0%,100% { box-shadow: 0 0 0 4px var(--bg-primary),0 0 0 6px var(--line-color),0 0 0 7px transparent; } 50% { box-shadow: 0 0 0 4px var(--bg-primary),0 0 0 6px var(--primary-color),0 0 0 13px rgba(37,99,235,.12); } }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+ .milestone-in-view .timeline-marker::before { transform-origin: left center; animation: milestone-line-in .85s ease var(--milestone-delay,0ms) both, timeline-flow 7s linear 1s infinite; }
+ .milestone-in-view .timeline-marker::after { animation: milestone-dot-in .65s cubic-bezier(.2,.8,.2,1) var(--milestone-delay,0ms) both; }
+ #experience .milestone-in-view:first-child .timeline-marker::after { animation: milestone-dot-in .65s ease both, milestone-pulse 3s ease-in-out 1s infinite; }
+ .milestone-in-view .timeline-date { animation: milestone-date-in .7s ease var(--milestone-delay,0ms) both; }
+ @keyframes milestone-line-in { from { transform: translateY(-50%) scaleX(0); } to { transform: translateY(-50%) scaleX(1); } }
+ @keyframes milestone-dot-in { from { opacity:0; transform:translate(-50%,-50%) scale(.3); } to { opacity:1; transform:translate(-50%,-50%) scale(1); } }
+ @keyframes milestone-date-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+}

@@ -578,3 +578,31 @@ systemTheme.addEventListener('change', event => {
         else next.click();
     }, 7500);
 })();
+
+// Reveal supporting sections once, keeping content visible without JavaScript.
+(() => {
+ const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+   if (!entry.isIntersecting) return;
+   entry.target.classList.add('motion-reveal');
+   observer.unobserve(entry.target);
+  });
+ }, { threshold: .12 });
+ document.querySelectorAll('.section-head, .expertise-card, .sdk-capabilities article, .contact-form').forEach(el => observer.observe(el));
+})();
+
+// Animate each career milestone once when it enters the visible timeline.
+(() => {
+ const milestones = document.querySelectorAll('#experience .timeline-item');
+ const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+   if (!entry.isIntersecting) return;
+   entry.target.classList.add('milestone-in-view');
+   observer.unobserve(entry.target);
+  });
+ }, { threshold: .25 });
+ milestones.forEach((item, index) => {
+  item.style.setProperty('--milestone-delay', `${(index % 4) * 120}ms`);
+  observer.observe(item);
+ });
+})();
