@@ -1,6 +1,12 @@
 // Curated Arabic copy. Official project, company, technology and course names stay unchanged.
 (() => {
 const translations = {
+  "I work on Android application security, including OTP input and autofill protection, screen capture controls for sensitive screens, application integrity, and security retesting. My focus also includes R8 code shrinking and obfuscation, ProGuard-compatible keep rules, and reviewing mobile security controls using OWASP guidance.": "أعمل على أمان تطبيقات Android، بما يشمل حماية إدخال رموز OTP والتعبئة التلقائية، وضوابط التقاط الشاشة للواجهات الحساسة، وسلامة التطبيق، وإعادة الاختبار الأمني. يشمل تركيزي أيضًا تقليص الكود وإخفاء أسمائه باستخدام R8، وقواعد الاحتفاظ المتوافقة مع ProGuard، ومراجعة ضوابط أمان الموبايل بالاستعانة بإرشادات OWASP.",
+  "Android Application Security": "أمان تطبيقات Android",
+  "Security-minded development, from code to release.": "تطوير يراعي الأمان من كتابة الكود حتى الإصدار.",
+  "Focus areas include R8 code shrinking and obfuscation, ProGuard-compatible keep rules, secure data handling, and application integrity. OWASP Mobile Top 10 and MASVS provide guidance for reviewing mobile risks and security controls.": "تشمل مجالات التركيز تقليص الكود وإخفاء أسمائه باستخدام R8، وقواعد الاحتفاظ المتوافقة مع ProGuard، والتعامل الآمن مع البيانات، وسلامة التطبيق. تساعد إرشادات OWASP Mobile Top 10 وMASVS في مراجعة مخاطر الموبايل وضوابط الأمان.",
+  "Reference: OWASP mobile security guidance →": "مرجع: إرشادات OWASP لأمان تطبيقات الموبايل ←",
+
   "Home": "الرئيسية",
   "Projects": "المشروعات",
   "Integrations": "التكاملات",
@@ -16,7 +22,7 @@ const translations = {
   "Software Engineer · Android & FinTech": "مهندس برمجيات · Android والتقنيات المالية",
   "Senior Software Engineer Team Lead at": "مهندس برمجيات أول وقائد فريق في",
   "Riyadh, Saudi Arabia →": "الرياض، السعودية ←",
-  "I turn complex payment and business workflows into mobile experiences people can rely on. With 9+ years in mobile engineering, I build Android and POS applications, integrate payment devices and SDKs, and lead teams from architecture to delivery. Today, I bring that experience to Nami’s payment products while exploring AI-assisted software engineering.": "أحوّل إجراءات الدفع والأعمال المعقدة إلى تجارب موبايل يمكن الاعتماد عليها. بخبرة تتجاوز 9 سنوات في هندسة تطبيقات الموبايل، أطور تطبيقات Android ونقاط البيع، وأربط أجهزة الدفع وحزم SDK، وأقود الفرق من تصميم المعمارية حتى التسليم. أوظف هذه الخبرة اليوم في منتجات الدفع لدى Nami، مع تطوير استخدامي للذكاء الاصطناعي في هندسة البرمجيات.",
+  "I’m Ahmed Omar, a Software Engineer and Mobile Applications Team Lead with 9+ years of experience. I build Android and Flutter applications, integrate payment devices and vendor SDKs, and lead teams from architecture to release. My core skills include Kotlin, Java, Jetpack Compose, Android AOSP, and FinTech & POS systems. At Nami, I apply this experience to payment products while expanding my AI engineering work through agents and intelligent workflows.": "أنا أحمد عمر، مهندس برمجيات وقائد فريق تطبيقات الموبايل بخبرة تتجاوز 9 سنوات. أطور تطبيقات Android وFlutter، وأدمج أجهزة الدفع وحزم SDK، وأقود الفرق من تصميم المعمارية حتى الإصدار. تشمل مهاراتي الأساسية Kotlin وJava وJetpack Compose وAndroid AOSP والتقنيات المالية وأنظمة نقاط البيع. أوظف هذه الخبرة في منتجات الدفع لدى Nami، مع توسيع عملي في هندسة الذكاء الاصطناعي من خلال الوكلاء وسير العمل الذكي.",
   "FinTech & POS": "التقنيات المالية ونقاط البيع",
   "SDK Integration": "تكامل SDK",
   "Team Leadership": "قيادة الفرق",
