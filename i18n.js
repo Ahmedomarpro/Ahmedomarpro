@@ -1,6 +1,11 @@
 // Curated Arabic copy. Official project, company, technology and course names stay unchanged.
 (() => {
 const translations = {
+  "Logpart — Android SDK & Web Dashboard": "Logpart — حزمة Android SDK ولوحة تحكم ويب",
+  "Application Observability · SDK & Backend": "مراقبة التطبيقات · SDK والخدمات الخلفية",
+  "An Android monitoring SDK connected to a Ktor backend and web dashboard for application logs, crash reports, device performance, and support workflows.": "حزمة مراقبة لتطبيقات Android متصلة بخدمات Ktor ولوحة تحكم ويب لسجلات التطبيقات وتقارير الأعطال وأداء الأجهزة وسير عمل الدعم.",
+  "Website (UAT) ↗": "الموقع (UAT) ↗",
+
   "I work on Android application security, including OTP input and autofill protection, screen capture controls for sensitive screens, application integrity, and security retesting. My focus also includes R8 code shrinking and obfuscation, ProGuard-compatible keep rules, and reviewing mobile security controls using OWASP guidance.": "أعمل على أمان تطبيقات Android، بما يشمل حماية إدخال رموز OTP والتعبئة التلقائية، وضوابط التقاط الشاشة للواجهات الحساسة، وسلامة التطبيق، وإعادة الاختبار الأمني. يشمل تركيزي أيضًا تقليص الكود وإخفاء أسمائه باستخدام R8، وقواعد الاحتفاظ المتوافقة مع ProGuard، ومراجعة ضوابط أمان الموبايل بالاستعانة بإرشادات OWASP.",
   "Android Application Security": "أمان تطبيقات Android",
   "Security-minded development, from code to release.": "تطوير يراعي الأمان من كتابة الكود حتى الإصدار.",
@@ -85,8 +90,8 @@ const translations = {
   "News": "الأخبار",
   "Scans 1D and 2D barcodes for price comparisons and actions such as opening URLs and saving contacts.": "يمسح الباركود أحادي وثنائي الأبعاد لمقارنة الأسعار وتنفيذ إجراءات مثل فتح الروابط وحفظ جهات الاتصال.",
   "Barcode Scanning": "مسح الباركود",
-  "20 projects and integrations across payments, merchant operations, business tools, education, and commerce.": "20 مشروعًا وتكاملًا في المدفوعات وعمليات التجار وأدوات الأعمال والتعليم والتجارة.",
-  "Browse all 20 projects": "استعرض المشروعات الـ20",
+  "21 projects and integrations across payments, merchant operations, business tools, education, and commerce.": "21 مشروعًا وتكاملًا في المدفوعات وعمليات التجار وأدوات الأعمال والتعليم والتجارة.",
+  "Browse all 21 projects": "استعرض المشروعات الـ21",
   "SDK & Device Integrations": "تكاملات SDK والأجهزة",
   "Where Apps Meet Real-World Devices": "حين تتصل التطبيقات بالأجهزة والخدمات",
   "I connect Android applications with vendor SDKs, POS devices, and partner services to support practical payment and business workflows.": "أربط تطبيقات Android بحزم SDK الخاصة بالمورّدين وأجهزة نقاط البيع وخدمات الشركاء، لدعم إجراءات الدفع والأعمال.",

@@ -369,7 +369,7 @@ const projectsExpand = document.getElementById('projects-expand');
 projectsExpand?.addEventListener('click', () => {
     const expanded = projectsExpand.getAttribute('aria-expanded') !== 'true';
     projectsExpand.setAttribute('aria-expanded', String(expanded));
-    projectsExpand.textContent = expanded ? 'Return to project carousel' : 'Browse all 20 projects';
+    projectsExpand.textContent = expanded ? 'Return to project carousel' : 'Browse all 21 projects';
     document.getElementById('projects').classList.toggle('projects-expanded', expanded);
     if (!expanded) projectCarousel.setup();
 });
