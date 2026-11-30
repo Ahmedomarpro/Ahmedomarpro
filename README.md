@@ -1,3 +1,5 @@
+![Ahmed Omar — AI Engineer and Mobile Applications Team Lead](profile-banner.svg)
+
 # Hi, I’m Ahmed Omar 👋
 
 **AI Engineer · Software Engineer · Mobile Applications Team Lead**  
