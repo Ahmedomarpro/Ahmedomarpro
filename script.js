@@ -149,6 +149,13 @@ const filterButtons = document.querySelectorAll('.filter');
 const projectAnchors = {};
 let projectFilter = 'all';
 
+// Count from all cards, including cards hidden by the current filter.
+filterButtons.forEach(button => {
+    const category = button.dataset.filter;
+    const total = projectCards.filter(card => category === 'all' || card.dataset.category.split(/\s+/).includes(category)).length;
+    button.querySelector('.filter-count').textContent = String(total);
+});
+
 filterButtons.forEach(button => {
     button.addEventListener('click', () => {
         filterButtons.forEach(other => {
@@ -551,14 +558,14 @@ systemTheme.addEventListener('change', event => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let visible = false;
     let pausedUntil = 0;
-    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }, { threshold: .35 }).observe(track);
-    ['pointerdown', 'wheel', 'keydown'].forEach(type => section.addEventListener(type, () => { pausedUntil = Date.now() + 15000; }, { passive: true }));
+    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }, { threshold: .15 }).observe(track);
+    ['pointerdown', 'wheel', 'keydown'].forEach(type => section.addEventListener(type, () => { pausedUntil = Date.now() + 12000; }, { passive: true }));
     setInterval(() => {
-        if (!visible || motion.matches || document.hidden || Date.now() < pausedUntil || carousel.matches(':hover') || section.contains(document.activeElement) || document.querySelector('dialog[open]') || section.classList.contains('projects-expanded')) return;
+        if (!visible || motion.matches || document.hidden || Date.now() < pausedUntil || section.querySelector('.project-card :focus-visible') || document.querySelector('dialog[open]') || section.classList.contains('projects-expanded')) return;
         const next = document.getElementById('projects-next');
         if (next.disabled) track.scrollTo({ left: 0, behavior: 'smooth' });
         else next.click();
-    }, 6500);
+    }, 5000);
 })();
 
 // Rotate career highlights while visible and unattended.
